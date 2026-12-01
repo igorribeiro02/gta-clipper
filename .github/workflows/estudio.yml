@@ -40,7 +40,16 @@ jobs:
         run: fc-list | grep -qi dejavu || (timeout 180 sudo apt-get install -y -qq fonts-dejavu-core || true)
 
       - name: Dependências
-        run: pip install -q requests PyYAML Pillow edge-tts numpy
+        run: |
+          pip install -q requests PyYAML Pillow edge-tts numpy
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q diffusers transformers accelerate safetensors
+
+      - name: Cache do modelo de imagem
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: sd-turbo-v1
 
       - name: Produzir vídeos
         env:
@@ -48,6 +57,7 @@ jobs:
           NTFY_TOPIC_ACHADINHOS: ${{ secrets.NTFY_TOPIC_ACHADINHOS }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           FAL_KEY: ${{ secrets.FAL_KEY }}
+          POLLINATIONS_KEY: ${{ secrets.POLLINATIONS_KEY }}
           FAL_MODELO_IMAGEM: ${{ vars.FAL_MODELO_IMAGEM }}
           FAL_MODELO_EDICAO: ${{ vars.FAL_MODELO_EDICAO }}
           FAL_MODELO_VIDEO: ${{ vars.FAL_MODELO_VIDEO }}

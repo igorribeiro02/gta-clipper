@@ -20,7 +20,7 @@ import yaml
 
 from clipper import notificacao
 
-from . import gerador, hospedagem, imagens, montagem, trilha, voz
+from . import gerador, gerador_local, hospedagem, imagens, montagem, trilha, voz
 
 CONTEUDO = Path("conteudo")
 ESTADO = Path("state/estudio.json")
@@ -58,12 +58,11 @@ def texto_post(r: dict, creditos: list) -> str:
 def produzir_animacao(r: dict, pasta: str):
     """Estilo "bonecos 3D": personagem fixo, corte a cada tomada, rótulo grande por etapa,
     etiquetas, efeitos sonoros e música. Imagens (e animações opcionais) pelo fal.ai."""
-    if not gerador.disponivel():
-        raise RuntimeError("falta o segredo FAL_KEY (gerador de imagens/animação por IA)")
+    pago = gerador.disponivel()
     estilo = r["estilo"].strip()
     pers = r.get("personagens", {})
     fichas = {}
-    for nome, desc in pers.items():
+    for nome, desc in (pers.items() if pago else []):
         fichas[nome] = gerador.imagem(f"{estilo}. Character reference sheet: one single character, full body, front view, "
                                       f"standing on a plain light gray background, no text. {desc}")
         print(f"   ficha do personagem '{nome}' pronta")
@@ -74,26 +73,36 @@ def produzir_animacao(r: dict, pasta: str):
         mp3 = f"{pasta}/voz{i}.mp3"
         ws, dur = voz.narrar(tom["fala"], mp3, r.get("voz", voz.VOZ_PADRAO), r.get("velocidade", "+12%"))
         cena = tom["cena"]
-        refs = []
-        for nome, desc in pers.items():
-            if "{" + nome + "}" in cena:
-                refs.append(fichas[nome])
-                cena = cena.replace("{" + nome + "}", f"the character from reference image {len(refs)}")
-        prompt = f"{estilo}. {cena}. Vertical 9:16 frame, no text, no letters, no watermark."
-        if refs:
-            prompt = "Keep each character exactly as in the reference images (same face, hair, clothes, proportions). " + prompt
-        url = gerador.imagem(prompt, refs or None)
-        img = gerador.baixar(url, f"{pasta}/img{i}.jpg")
-        dur_cena = dur + 0.08
-        if tom.get("animar") and r.get("animar", True):
-            try:
-                v = gerador.baixar(gerador.animar(url, tom.get("movimento") or cena, 5), f"{pasta}/anim{i}.mp4")
-                clipes.append(montagem.clipe_video(v, dur_cena, f"{pasta}/c{i}.mp4"))
-            except Exception as e:
-                print(f"   animação da tomada {i + 1} falhou ({e}); usando a imagem com zoom")
-                clipes.append(montagem.clipe(montagem.quadro(img, f"{pasta}/q{i}.jpg", cheio=True), dur_cena, f"{pasta}/c{i}.mp4", i))
-        else:
+        if not pago:  # grátis: sem ficha de referência, descreve o boneco em toda cena
+            curto = r.get("estilo_curto") or "3d render, cute toy figurine characters, pixar style, vibrant colors, soft lighting, miniature diorama"
+            for nome, desc in pers.items():
+                cena = cena.replace("{" + nome + "}", f"({desc})")
+            img = gerador_local.imagem(f"{curto}, {cena}", f"{pasta}/img{i}.jpg", semente=r.get("semente", 4242) + i)
+            dur_cena = dur + 0.08
             clipes.append(montagem.clipe(montagem.quadro(img, f"{pasta}/q{i}.jpg", cheio=True), dur_cena, f"{pasta}/c{i}.mp4", i))
+        else:
+            img = None
+        refs = []
+        if pago:
+            for nome, desc in pers.items():
+                if "{" + nome + "}" in cena:
+                    refs.append(fichas[nome])
+                    cena = cena.replace("{" + nome + "}", f"the character from reference image {len(refs)}")
+            prompt = f"{estilo}. {cena}. Vertical 9:16 frame, no text, no letters, no watermark."
+            if refs:
+                prompt = "Keep each character exactly as in the reference images (same face, hair, clothes, proportions). " + prompt
+            url = gerador.imagem(prompt, refs or None)
+            img = gerador.baixar(url, f"{pasta}/img{i}.jpg")
+            dur_cena = dur + 0.08
+            if tom.get("animar") and r.get("animar", True):
+                try:
+                    v = gerador.baixar(gerador.animar(url, tom.get("movimento") or cena, 5), f"{pasta}/anim{i}.mp4")
+                    clipes.append(montagem.clipe_video(v, dur_cena, f"{pasta}/c{i}.mp4"))
+                except Exception as e:
+                    print(f"   animação da tomada {i + 1} falhou ({e}); usando a imagem com zoom")
+                    clipes.append(montagem.clipe(montagem.quadro(img, f"{pasta}/q{i}.jpg", cheio=True), dur_cena, f"{pasta}/c{i}.mp4", i))
+            else:
+                clipes.append(montagem.clipe(montagem.quadro(img, f"{pasta}/q{i}.jpg", cheio=True), dur_cena, f"{pasta}/c{i}.mp4", i))
         primeiro = primeiro or img
         if tom.get("rotulo"):
             rotulos.append((t + 0.15, t + dur_cena, "Rotulo", tom["rotulo"]))
