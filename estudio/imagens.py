@@ -87,6 +87,23 @@ def baixar(url: str, pasta: str) -> str | None:
         return None
 
 
+ESTILO_IA = ", vertical composition, cinematic lighting, highly detailed, sharp focus, no text, no watermark"
+
+
+def gerar_ia(prompt: str, pasta: str, semente: int = 0) -> str | None:
+    """Gera a imagem da cena por IA (Pollinations, grátis e sem chave)."""
+    from urllib.parse import quote
+    url = (f"https://image.pollinations.ai/prompt/{quote(prompt + ESTILO_IA)}"
+           f"?width=1024&height=1280&model=flux&nologo=true&safe=true&seed={semente}")
+    for tentativa in range(3):
+        arq = baixar(url, pasta)
+        if arq:
+            return arq
+        import time
+        time.sleep(8 * (tentativa + 1))
+    return None
+
+
 def buscar(q: str, pasta: str, usadas: set) -> dict | None:
     """Acha e baixa uma imagem livre para o termo (em inglês dá mais resultado)."""
     for fonte in (_pexels, _openverse, _wikimedia):

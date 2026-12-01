@@ -25,6 +25,7 @@ from . import hospedagem, imagens, montagem, voz
 CONTEUDO = Path("conteudo")
 ESTADO = Path("state/estudio.json")
 MUSICAS = Path("estudio/musicas")
+IA = "__ia__"
 
 
 def carregar_roteiros() -> list[dict]:
@@ -45,7 +46,9 @@ def texto_post(r: dict, creditos: list) -> str:
     partes.append((r.get("legenda") or "").strip())
     if r.get("hashtags"):
         partes.append(" ".join(r["hashtags"]))
-    cred = sorted({c for c in creditos if c})
+    if IA in creditos:
+        partes.append("Imagens ilustrativas geradas por IA.")
+    cred = sorted({c for c in creditos if c and c != IA})
     if cred:
         partes.append("Imagens: " + "; ".join(cred))
     return "\n\n".join(p for p in partes if p)
@@ -72,7 +75,13 @@ def produzir(r: dict, pasta: str):
         mp3 = f"{pasta}/voz{i}.mp3"
         ws, dur = voz.narrar(cena["fala"], mp3, r.get("voz", voz.VOZ_PADRAO), r.get("velocidade", "+8%"))
         img = None
-        if cena.get("busca"):
+        if cena.get("ia"):
+            img = imagens.gerar_ia(cena["ia"], pasta, semente=hash(r["id"]) % 10000 + i)
+            if img:
+                creditos.append(IA)
+            else:
+                print(f"   IA não gerou a cena {i + 1}; tentando banco de imagens")
+        if img is None and cena.get("busca"):
             achou = imagens.buscar(cena["busca"], pasta, usadas)
             if achou:
                 img = achou["arquivo"]
