@@ -28,7 +28,10 @@
   "kick:clip_01M8QAQZ5HZ0A1GA24T7GCR6M6": 1796126672.0364587,
   "kick:clip_01M8PHGM9G3TWAV4HMSAXTN3QM": 1796126716.7244773,
   "kick:clip_01M8QA7ZX40NJFKY66J3169HNW": 1796126719.520916,
-  "kick:clip_01M8PWR54DJ1KZWDNAJS38B933": 1796126762.756479
+  "kick:clip_01M8PWR54DJ1KZWDNAJS38B933": 1796126762.756479,
+  "kick:clip_01M8RKANHRR3PQS90D5Z4C8BXV": 1796166363.438467,
+  "kick:clip_01M8RRMW3MZ5VJPXMD416SZARY": 1796166370.760191,
+  "kick:clip_01M8RQ35D2AZ98B9Q043G1Q53J": 1796166433.1042306
  },
  "agendados": [
   {
@@ -173,10 +176,21 @@
    "post_id": null,
    "gancho": "Dom reacts to $44 gas in GTA 6 final",
    "avisado_publicacao": true
+  },
+  {
+   "chave": "kick:clip_01M8RQ35D2AZ98B9Q043G1Q53J",
+   "streamer": "Dasgas Dom",
+   "horario": "2026-12-04T10:20:00",
+   "vod_id": "141295177",
+   "vod_offset": null,
+   "ts": 1796166433.1042285,
+   "post_id": null,
+   "gancho": "Dasgas Dom saw this in GTA 6 and couldn't believe it!!",
+   "avisado_publicacao": true
   }
  ],
  "posts_mes": {
   "2026-11": 19,
-  "2026-12": 6
+  "2026-12": 8
  }
 }
