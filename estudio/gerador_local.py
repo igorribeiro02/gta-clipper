@@ -1,7 +1,7 @@
 """Gerador de imagens 100% grátis, rodando no próprio GitHub Actions (sem conta, sem chave).
 
 Usa o SD-Turbo (Stability AI), que gera uma imagem em 1–2 passos, rápido o bastante
-pra processador comum. Sai em 512x896 e é ampliado pra caber no vídeo.
+pra processador comum. Sai em 576x768 (formato mais alto duplica os bonecos) e é ampliado pra caber no vídeo.
 Se existir o segredo POLLINATIONS_KEY (conta grátis), usa o Pollinations, que tem mais qualidade.
 """
 import os
@@ -31,8 +31,8 @@ def _local(prompt: str, destino: str, semente: int) -> str:
     pipe = _carregar()
     g = torch.Generator("cpu").manual_seed(semente)
     t0 = time.time()
-    im = pipe(prompt=prompt, num_inference_steps=2, guidance_scale=0.0, width=512, height=896, generator=g).images[0]
-    im = im.resize((1024, 1792), Image.LANCZOS).filter(ImageFilter.UnsharpMask(radius=2, percent=90, threshold=2))
+    im = pipe(prompt=prompt, num_inference_steps=2, guidance_scale=0.0, width=576, height=768, generator=g).images[0]
+    im = im.resize((1152, 1536), Image.LANCZOS).filter(ImageFilter.UnsharpMask(radius=2, percent=90, threshold=2))
     im.save(destino, quality=93)
     print(f"     imagem local em {time.time() - t0:.0f}s")
     return destino

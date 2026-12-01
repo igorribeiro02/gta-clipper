@@ -21,7 +21,7 @@ tomadas:
     cena: "{golpista} sitting at a desk in a dim small room, speaking into his headset with a fake friendly smile"
     tag: "Central de segurança"
   - fala: "Ele diz que alguém tentou fazer um Pix de quatro mil reais da sua conta."
-    cena: "a giant smartphone floating with a red alert icon, banknotes flying out of it, {voce} small in front of it looking shocked"
+    cena: "a giant smartphone floating with a red alert icon, colorful paper money bills flying out of it, {voce} small in front of it looking shocked"
     tag: "Pix de R$ 4.000"
   - fala: "Seu coração dispara. E é exatamente isso que ele quer."
     cena: "close-up of {voce} sweating in panic, a big wall clock behind him, dramatic red lighting"
@@ -40,10 +40,10 @@ tomadas:
     animar: true
     movimento: "the character slowly lowers the phone, shoulders drop, camera slowly pulls back"
   - fala: "E a tal conta segura era do golpista."
-    cena: "{golpista} lying on top of a big pile of banknotes, laughing with arms wide open"
+    cena: "{golpista} lying on top of a big pile of colorful paper money bills, laughing with arms wide open"
     rotulo: "Golpe da falsa central"
     animar: true
-    movimento: "the character laughs and throws banknotes up in the air, notes falling around him"
+    movimento: "the character laughs and throws colorful paper money bills up in the air, notes falling around him"
   - fala: "Rebobina."
     cena: "{voce} sitting on the sofa holding the ringing phone, VHS rewind effect, blue tint"
     rotulo: "Rebobina"
