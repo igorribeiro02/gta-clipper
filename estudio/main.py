@@ -20,7 +20,7 @@ import yaml
 
 from clipper import notificacao
 
-from . import hospedagem, imagens, montagem, voz
+from . import gerador, hospedagem, imagens, montagem, trilha, voz
 
 CONTEUDO = Path("conteudo")
 ESTADO = Path("state/estudio.json")
@@ -30,7 +30,7 @@ IA = "__ia__"
 
 def carregar_roteiros() -> list[dict]:
     itens = []
-    for pasta, tipo in (("educativo", "educativo"), ("achadinhos", "achadinho")):
+    for pasta, tipo in (("animacao", "animacao"), ("educativo", "educativo"), ("achadinhos", "achadinho")):
         for arq in sorted((CONTEUDO / pasta).glob("*.yaml")):
             r = yaml.safe_load(arq.read_text(encoding="utf-8")) or {}
             r.setdefault("id", arq.stem)
@@ -47,14 +47,86 @@ def texto_post(r: dict, creditos: list) -> str:
     if r.get("hashtags"):
         partes.append(" ".join(r["hashtags"]))
     if IA in creditos:
-        partes.append("Imagens ilustrativas geradas por IA.")
-    cred = sorted({c for c in creditos if c and c != IA})
+        partes.append("Imagens geradas por IA. Personagens fictícios.")
+    cred = sorted({c for c in creditos if c and c != IA and not c.startswith("Música:")})
     if cred:
         partes.append("Imagens: " + "; ".join(cred))
+    partes += [c for c in creditos if c and c.startswith("Música:")]
     return "\n\n".join(p for p in partes if p)
 
 
+def produzir_animacao(r: dict, pasta: str):
+    """Estilo "bonecos 3D": personagem fixo, corte a cada tomada, rótulo grande por etapa,
+    etiquetas, efeitos sonoros e música. Imagens (e animações opcionais) pelo fal.ai."""
+    if not gerador.disponivel():
+        raise RuntimeError("falta o segredo FAL_KEY (gerador de imagens/animação por IA)")
+    estilo = r["estilo"].strip()
+    pers = r.get("personagens", {})
+    fichas = {}
+    for nome, desc in pers.items():
+        fichas[nome] = gerador.imagem(f"{estilo}. Character reference sheet: one single character, full body, front view, "
+                                      f"standing on a plain light gray background, no text. {desc}")
+        print(f"   ficha do personagem '{nome}' pronta")
+    clipes, audios, palavras, rotulos, cortes, pops = [], [], [], [], [], []
+    t = 0.0
+    primeiro = None
+    for i, tom in enumerate(r["tomadas"]):
+        mp3 = f"{pasta}/voz{i}.mp3"
+        ws, dur = voz.narrar(tom["fala"], mp3, r.get("voz", voz.VOZ_PADRAO), r.get("velocidade", "+12%"))
+        cena = tom["cena"]
+        refs = []
+        for nome, desc in pers.items():
+            if "{" + nome + "}" in cena:
+                refs.append(fichas[nome])
+                cena = cena.replace("{" + nome + "}", f"the character from reference image {len(refs)}")
+        prompt = f"{estilo}. {cena}. Vertical 9:16 frame, no text, no letters, no watermark."
+        if refs:
+            prompt = "Keep each character exactly as in the reference images (same face, hair, clothes, proportions). " + prompt
+        url = gerador.imagem(prompt, refs or None)
+        img = gerador.baixar(url, f"{pasta}/img{i}.jpg")
+        dur_cena = dur + 0.08
+        if tom.get("animar") and r.get("animar", True):
+            try:
+                v = gerador.baixar(gerador.animar(url, tom.get("movimento") or cena, 5), f"{pasta}/anim{i}.mp4")
+                clipes.append(montagem.clipe_video(v, dur_cena, f"{pasta}/c{i}.mp4"))
+            except Exception as e:
+                print(f"   animação da tomada {i + 1} falhou ({e}); usando a imagem com zoom")
+                clipes.append(montagem.clipe(montagem.quadro(img, f"{pasta}/q{i}.jpg", cheio=True), dur_cena, f"{pasta}/c{i}.mp4", i))
+        else:
+            clipes.append(montagem.clipe(montagem.quadro(img, f"{pasta}/q{i}.jpg", cheio=True), dur_cena, f"{pasta}/c{i}.mp4", i))
+        primeiro = primeiro or img
+        if tom.get("rotulo"):
+            rotulos.append((t + 0.15, t + dur_cena, "Rotulo", tom["rotulo"]))
+            pops.append(t + 0.15)
+        if tom.get("tag"):
+            rotulos.append((t + 0.25, t + dur_cena, "Tag", tom["tag"]))
+            pops.append(t + 0.25)
+        if i:
+            cortes.append(t)
+        audios.append(mp3)
+        palavras += [{**w, "inicio": w["inicio"] + t, "fim": w["fim"] + t} for w in ws]
+        t += dur_cena
+        print(f"   tomada {i + 1}/{len(r['tomadas'])}: {dur:.1f}s")
+
+    montagem.PAUSA, pausa_antiga = 0.08, montagem.PAUSA
+    try:
+        audio = montagem.juntar_audio(audios, f"{pasta}/voz.m4a")
+    finally:
+        montagem.PAUSA = pausa_antiga
+    fx = trilha.efeitos(t, cortes, pops, f"{pasta}/fx.wav")
+    musica, cred_musica = trilha.musica(pasta, r.get("musica_busca", "upbeat electronic loop"))
+    ass = montagem.legenda_ass(f"{pasta}/leg.ass", palavras, t, rotulos=rotulos, y_legenda=1600)
+    video = montagem.finalizar(clipes, audio, ass, f"{pasta}/{r['id']}.mp4", musica, fx, volume_musica=0.10)
+    capa = montagem.capa(montagem.quadro(primeiro, f"{pasta}/capa_base.jpg", cheio=True),
+                         r.get("titulo_capa") or r.get("titulo") or r["id"], f"{pasta}/{r['id']}.jpg")
+    creditos = [IA] + ([cred_musica] if cred_musica else [])
+    print(f"   gasto estimado no fal.ai: US$ {gerador.gasto_estimado:.2f}")
+    return video, capa, texto_post(r, creditos), t
+
+
 def produzir(r: dict, pasta: str):
+    if r["tipo"] == "animacao":
+        return produzir_animacao(r, pasta)
     achadinho = r["tipo"] == "achadinho"
     usadas, creditos, clipes, audios, palavras = set(), [], [], [], []
     t = 0.0
@@ -136,7 +208,7 @@ def rodar(so: list[str] | None = None):
                 ESTADO.write_text(json.dumps(estado, ensure_ascii=False, indent=1), encoding="utf-8")
                 continue
             agora = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
-            pasta_remota = "achadinhos" if r["tipo"] == "achadinho" else "educativo"
+            pasta_remota = {"achadinho": "achadinhos", "animacao": "animacao"}.get(r["tipo"], "educativo")
             item = {"id": r["id"], "tipo": r["tipo"], "conta": r.get("conta"), "titulo": r.get("titulo") or r.get("gancho"),
                     "texto": texto, "duracao": round(dur, 1), "criado": agora, "serie": r.get("serie"),
                     "parte": r.get("parte"), "produto": r.get("produto"), "loja": r.get("loja"), "link": r.get("link"),

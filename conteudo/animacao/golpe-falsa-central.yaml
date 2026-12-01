@@ -1,0 +1,65 @@
+conta: animacao
+titulo: "O golpe da falsa central do banco"
+titulo_capa: "Seu banco ligou? Cuidado"
+voz: pt-BR-AntonioNeural
+velocidade: "+12%"
+musica_busca: "upbeat electronic loop"
+estilo: >-
+  3D animated render, cute stylized toy figurine characters (vinyl toy look, big heads, smooth simple shapes),
+  bright saturated colors, soft global illumination, miniature diorama environment, tilt-shift depth of field,
+  Brazilian city setting
+personagens:
+  voce: "a young Brazilian man, short curly black hair, light brown skin, orange t-shirt, blue jeans, white sneakers"
+  golpista: "a slick man with slicked-back black hair, thin mustache, white shirt, wearing a call-center headset"
+tomadas:
+  - fala: "Seu celular toca. Na tela, o nome do seu banco."
+    cena: "{voce} sitting on a sofa in a cozy living room, holding a ringing smartphone, looking at it curious"
+    tag: "Ligação"
+    animar: true
+    movimento: "the character picks up the ringing phone and looks at the screen, slight camera push in"
+  - fala: "Do outro lado, uma voz calma: aqui é da central de segurança."
+    cena: "{golpista} sitting at a desk in a dim small room, speaking into his headset with a fake friendly smile"
+    tag: "Central de segurança"
+  - fala: "Ele diz que alguém tentou fazer um Pix de quatro mil reais da sua conta."
+    cena: "a giant smartphone floating with a red alert icon, banknotes flying out of it, {voce} small in front of it looking shocked"
+    tag: "Pix de R$ 4.000"
+  - fala: "Seu coração dispara. E é exatamente isso que ele quer."
+    cena: "close-up of {voce} sweating in panic, a big wall clock behind him, dramatic red lighting"
+    rotulo: "Urgência"
+  - fala: "Ele sabe seu nome, seu CPF e o seu banco. Parece tudo verdade."
+    cena: "{golpista} reading a thick paper folder with a photo of {voce} clipped to it, on a messy desk"
+    tag: "Dados vazados"
+  - fala: "E o número na tela? Golpista consegue disfarçar pra parecer o do banco."
+    cena: "{golpista} holding a smartphone and putting a mask over its screen like a disguise, playful villain pose"
+    rotulo: "Número disfarçado"
+  - fala: "Aí vem o pedido: pra proteger seu dinheiro, transfere tudo pra uma conta segura."
+    cena: "{golpista} pointing at a big shiny steel safe with an open door, inviting gesture"
+    rotulo: "Conta segura"
+  - fala: "Você transfere. A ligação cai."
+    cena: "{voce} staring at his phone showing a call ended screen, empty wallet in the other hand"
+    animar: true
+    movimento: "the character slowly lowers the phone, shoulders drop, camera slowly pulls back"
+  - fala: "E a tal conta segura era do golpista."
+    cena: "{golpista} lying on top of a big pile of banknotes, laughing with arms wide open"
+    rotulo: "Golpe da falsa central"
+    animar: true
+    movimento: "the character laughs and throws banknotes up in the air, notes falling around him"
+  - fala: "Rebobina."
+    cena: "{voce} sitting on the sofa holding the ringing phone, VHS rewind effect, blue tint"
+    rotulo: "Rebobina"
+  - fala: "Banco nenhum pede pra você transferir dinheiro pra uma conta segura."
+    cena: "{voce} holding the phone with a confident face, a big red stop sign floating next to him"
+    tag: "Regra número um"
+  - fala: "Na dúvida, desliga, e liga você mesmo pro número que tá atrás do seu cartão."
+    cena: "{voce} hanging up the phone and holding a bank card, looking at the back of the card, smart smile"
+    tag: "Desliga e liga você"
+  - fala: "E nunca passa senha nem código que chegou por SMS."
+    cena: "{voce} covering his phone screen with his hand, protective pose, a padlock floating above"
+    tag: "Senha, nunca"
+  - fala: "E aí, já recebeu uma ligação dessas? Comenta um se já, dois se nunca."
+    cena: "{voce} standing in the living room facing the camera, pointing at the viewer, friendly"
+    rotulo: "Comenta: 1 já recebi · 2 nunca"
+legenda: >-
+  Seu banco te ligou dizendo que tentaram fazer um Pix da sua conta? Assiste até o final antes de atender a próxima.
+  Comenta 1 se já recebeu essa ligação, 2 se nunca. Manda pra alguém da família que precisa ver isso.
+hashtags: ["#golpe", "#golpedopix", "#falsacentral", "#seguranca", "#dicas", "#curiosidades", "#animacao3d"]

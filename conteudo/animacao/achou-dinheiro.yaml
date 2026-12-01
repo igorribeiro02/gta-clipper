@@ -1,0 +1,62 @@
+conta: animacao
+titulo: "Achou dinheiro na rua: pode ficar?"
+titulo_capa: "Achou R$ 1.000 na rua. É seu?"
+voz: pt-BR-AntonioNeural
+velocidade: "+12%"
+musica_busca: "upbeat electronic loop"
+estilo: >-
+  3D animated render, cute stylized toy figurine characters (vinyl toy look, big heads, smooth simple shapes),
+  bright saturated colors, soft global illumination, miniature diorama environment, tilt-shift depth of field,
+  Brazilian city setting
+personagens:
+  voce: "a young Brazilian woman, long dark wavy hair in a ponytail, tan skin, yellow hoodie, denim shorts, white sneakers"
+  dono: "a chubby older Brazilian man, bald with a gray mustache, round glasses, blue button-up shirt, brown trousers"
+tomadas:
+  - fala: "Você tá andando na rua e acha uma carteira com mil reais dentro."
+    cena: "{voce} walking on a sunny sidewalk and stopping to pick up a fat brown wallet from the ground, surprised"
+    tag: "Carteira na rua"
+    animar: true
+    movimento: "the character bends down, picks up the wallet and opens it, eyes widening"
+  - fala: "Ninguém viu. E dentro tem o documento do dono."
+    cena: "{voce} looking left and right on an empty street, holding the open wallet full of banknotes"
+    tag: "R$ 1.000 + documento"
+  - fala: "Achado não é roubado, né? Então você fica."
+    cena: "{voce} happily putting the banknotes into her hoodie pocket, winking"
+    rotulo: "Achado não é roubado?"
+  - fala: "Só que a lei não pensa assim."
+    cena: "a giant blue law book landing on the sidewalk in front of {voce}, dust cloud, she jumps back"
+    animar: true
+    movimento: "a big book falls from the sky and lands with impact, the character jumps back startled"
+  - fala: "Ficar com coisa achada sem devolver é crime."
+    cena: "{voce} looking worried, a police car parked on the street behind her, dramatic lighting"
+    rotulo: "Apropriação de coisa achada"
+  - fala: "Você tem quinze dias pra devolver ao dono, ou entregar pra polícia."
+    cena: "{voce} next to a huge wall calendar with fifteen days circled, holding the wallet"
+    tag: "Prazo: 15 dias"
+  - fala: "Se não devolver, a pena vai de um mês a um ano de detenção, ou multa."
+    cena: "{voce} behind toy prison bars made of pencils, playful sad face"
+    tag: "1 mês a 1 ano ou multa"
+  - fala: "Mas rebobina. E se você devolver?"
+    cena: "{voce} on the sunny sidewalk holding the wallet, VHS rewind effect, blue tint"
+    rotulo: "Rebobina"
+  - fala: "Você acha o dono pelo documento e entrega tudo."
+    cena: "{voce} handing the wallet to {dono} at the door of his small house, he is surprised and happy"
+    animar: true
+    movimento: "the woman hands over the wallet, the old man takes it and smiles widely"
+  - fala: "E a lei diz que quem devolve tem direito a uma recompensa."
+    cena: "{dono} giving a few banknotes to {voce} with a grateful smile, sunny street"
+    rotulo: "Recompensa"
+  - fala: "De pelo menos cinco por cento do valor. Nesse caso, cinquenta reais."
+    cena: "{voce} holding a single banknote proudly with both hands, confetti around"
+    tag: "Mínimo de 5% = R$ 50"
+  - fala: "Mil reais com risco de processo, ou cinquenta reais de consciência limpa?"
+    cena: "{voce} standing between a big pile of money on the left and a small glowing banknote on the right, thinking"
+    rotulo: "R$ 1.000 ou R$ 50?"
+  - fala: "E aí, o que você faria? Comenta um pra devolver, dois pra ficar."
+    cena: "{voce} facing the camera holding the wallet up, raising an eyebrow, friendly"
+    rotulo: "Comenta: 1 devolvo · 2 fico"
+legenda: >-
+  Achou uma carteira com R$ 1.000 na rua e ninguém viu. Pode ficar? A lei tem resposta, e ela te dá até recompensa
+  se devolver. Comenta 1 pra devolver ou 2 pra ficar 👀
+  (Código Penal, art. 169, parágrafo único, II · Código Civil, art. 1.234)
+hashtags: ["#direito", "#curiosidades", "#voceSabia", "#lei", "#dilema", "#animacao3d"]
