@@ -1,0 +1,28 @@
+conta: educativo
+serie: "Como a internet chega até você"
+parte: 2
+total: 2
+titulo: "O que acontece quando um cabo da internet rompe no fundo do mar"
+gancho: "E se o cabo da internet romper no fundo do mar?"
+voz: pt-BR-AntonioNeural
+velocidade: "+8%"
+fim: "Comenta WIFI pra parte 3"
+cenas:
+  - fala: "Quando um cabo submarino rompe, a sua internet normalmente não cai."
+    busca: "submarine cable map"
+  - fala: "Isso porque existem vários cabos, e os dados desviam sozinhos por outro caminho."
+    busca: "network data center"
+  - fala: "Enquanto isso, um navio de reparo vai até o lugar do problema."
+    busca: "cable ship sea"
+  - fala: "Ele pesca o cabo lá do fundo com uma espécie de gancho gigante, e puxa até o convés."
+    busca: "grapnel hook ship"
+  - fala: "Os técnicos emendam a fibra ali mesmo, no navio, e devolvem o cabo pro mar."
+    busca: "fiber optic splicing"
+  - fala: "Esse conserto pode levar dias, ou até semanas."
+    busca: "ship ocean storm"
+  - fala: "Quer saber como o sinal sai desse cabo e chega no seu wi-fi? Comenta wifi que eu faço a parte três."
+    busca: "wifi router"
+legenda: >-
+  Um cabo da internet rompeu no fundo do mar... e agora? 🚢
+  Comenta WIFI que eu faço a parte 3 explicando como o sinal chega na sua casa!
+hashtags: ["#curiosidades", "#comofunciona", "#internet", "#tecnologia", "#aprendanotiktok", "#ciencia"]

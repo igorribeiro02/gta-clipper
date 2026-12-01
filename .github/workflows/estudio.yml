@@ -1,0 +1,63 @@
+name: estudio-ia
+
+on:
+  push:                       # roteiro novo em conteudo/ vira vídeo na hora
+    branches: [main]
+    paths: ["conteudo/**", "estudio/**", ".github/workflows/estudio.yml"]
+  schedule:
+    - cron: "20 10,16,22 * * *"   # repescagem de roteiros que falharam
+  workflow_dispatch:
+    inputs:
+      ids:
+        description: "ids para refazer (separados por espaço). Vazio = só os novos"
+        required: false
+        default: ""
+
+concurrency:
+  group: estudio-ia
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  produzir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Instalar ffmpeg
+        uses: FedericoCarboni/setup-ffmpeg@v3
+        with:
+          ffmpeg-version: release
+
+      - name: Fontes
+        run: fc-list | grep -qi dejavu || (timeout 180 sudo apt-get install -y -qq fonts-dejavu-core || true)
+
+      - name: Dependências
+        run: pip install -q requests PyYAML Pillow edge-tts
+
+      - name: Produzir vídeos
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          NTFY_TOPIC_ACHADINHOS: ${{ secrets.NTFY_TOPIC_ACHADINHOS }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+        run: |
+          set -o pipefail
+          python -m estudio.main ${{ github.event.inputs.ids }} 2>&1 | tee state/estudio.log
+
+      - name: Salvar estado
+        if: always()
+        run: |
+          git config user.name "estudio-bot"
+          git config user.email "estudio-bot@users.noreply.github.com"
+          git add state/estudio.json state/estudio.log 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git commit -m "estudio: $(date -u +%Y-%m-%dT%H:%MZ)"
+            for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
+          fi

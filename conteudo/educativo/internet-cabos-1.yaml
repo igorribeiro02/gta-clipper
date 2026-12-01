@@ -1,0 +1,28 @@
+conta: educativo
+serie: "Como a internet chega até você"
+parte: 1
+total: 2
+titulo: "A internet do seu celular vem do fundo do mar"
+gancho: "A internet do seu celular vem do fundo do mar"
+voz: pt-BR-AntonioNeural
+velocidade: "+8%"
+fim: "Parte 2 no perfil"
+cenas:
+  - fala: "Sabia que quase toda a internet que você usa passa pelo fundo do oceano?"
+    busca: "submarine communications cable"
+  - fala: "Não é satélite. São cabos de fibra óptica, da grossura de uma mangueira de jardim, deitados no fundo do mar."
+    busca: "fiber optic cable"
+  - fala: "Lá dentro, as suas mensagens viajam como pulsos de luz, por milhares de quilômetros."
+    busca: "optical fiber light"
+  - fala: "Um navio especial vai soltando esse cabo, quilômetro por quilômetro, até atravessar o oceano."
+    busca: "cable laying ship"
+  - fala: "E no Brasil, muitos desses cabos chegam pela praia, em Fortaleza."
+    busca: "Fortaleza Ceará beach"
+  - fala: "Agora imagina: se uma âncora rompe um desses cabos, o que acontece com a sua internet?"
+    busca: "ship anchor"
+  - fala: "Isso eu te conto na parte dois. Me segue pra não perder."
+    busca: "ocean waves"
+legenda: >-
+  Quase toda a internet do mundo passa por cabos no fundo do mar 🌊
+  E se um deles romper? Parte 2 já no perfil. Me segue pra ver a série inteira!
+hashtags: ["#curiosidades", "#comofunciona", "#internet", "#tecnologia", "#aprendanotiktok", "#ciencia"]

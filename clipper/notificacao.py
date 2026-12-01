@@ -9,8 +9,9 @@ import requests
 
 
 def enviar(titulo: str, mensagem: str, tags: list[str] | None = None,
-           botoes: list[tuple[str, str]] | None = None, prioridade: int = 3) -> None:
-    topico = os.environ.get("NTFY_TOPIC")
+           botoes: list[tuple[str, str]] | None = None, prioridade: int = 3,
+           topico: str | None = None) -> None:
+    topico = topico or os.environ.get("NTFY_TOPIC")
     if not topico:
         return
     corpo = {
