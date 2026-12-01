@@ -1,0 +1,19 @@
+{
+ "feitos": {
+  "internet-cabos-1": {
+   "video": "https://raw.githubusercontent.com/igorribeiro02/gta-clipper/estudio-midia/educativo/internet-cabos-1.mp4",
+   "capa": "https://raw.githubusercontent.com/igorribeiro02/gta-clipper/estudio-midia/educativo/internet-cabos-1.jpg",
+   "quando": "2026-12-01T23:06:24+00:00"
+  },
+  "internet-cabos-2": {
+   "video": "https://raw.githubusercontent.com/igorribeiro02/gta-clipper/estudio-midia/educativo/internet-cabos-2.mp4",
+   "capa": "https://raw.githubusercontent.com/igorribeiro02/gta-clipper/estudio-midia/educativo/internet-cabos-2.jpg",
+   "quando": "2026-12-01T23:07:28+00:00"
+  },
+  "exemplo-garrafa-termica": {
+   "video": "https://raw.githubusercontent.com/igorribeiro02/gta-clipper/estudio-midia/achadinhos/exemplo-garrafa-termica.mp4",
+   "capa": "https://raw.githubusercontent.com/igorribeiro02/gta-clipper/estudio-midia/achadinhos/exemplo-garrafa-termica.jpg",
+   "quando": "2026-12-01T23:08:13+00:00"
+  }
+ }
+}
