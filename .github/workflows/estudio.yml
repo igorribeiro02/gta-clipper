@@ -70,7 +70,7 @@ jobs:
         run: |
           git config user.name "estudio-bot"
           git config user.email "estudio-bot@users.noreply.github.com"
-          git add state/estudio.json state/estudio.log state/estudio_cache.json 2>/dev/null || true
+          for f in state/estudio.json state/estudio.log state/estudio_cache.json; do [ -f "$f" ] && git add "$f"; done
           if ! git diff --cached --quiet; then
             git commit -m "estudio: $(date -u +%Y-%m-%dT%H:%MZ)"
             for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
