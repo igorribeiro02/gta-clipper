@@ -1,0 +1,102 @@
+[
+ {
+  "id": "exemplo-garrafa-termica",
+  "tipo": "achadinho",
+  "conta": "achadinhos",
+  "titulo": "Seu café esfria antes de você tomar?",
+  "texto": "Contém link de afiliado | #publi\n\nAchei a garrafa que mostra a temperatura do café ☕ Confere preço e avaliações no carrinho!\n\n#achadinhos #tiktokshop #achadinhosdotiktok #garrafatermica #utilidades\n\nImagens: Lotus Head from pixelpusher.co.za. Please credit http://www.pixelpusher.co.za when using this image. (CC BY 2.5, via wikimedia); 范皓程 (CC BY 4.0, via wikimedia)",
+  "duracao": 24.1,
+  "criado": "2026-12-01T23:08:13+00:00",
+  "serie": null,
+  "parte": null,
+  "produto": "Garrafa térmica com temperatura na tampa",
+  "loja": "tiktok_shop",
+  "link": "",
+  "demo": true,
+  "status": "pronto",
+  "links": {
+   "achadinhos/exemplo-garrafa-termica.mp4": "https://raw.githubusercontent.com/igorribeiro02/gta-clipper/estudio-midia/achadinhos/exemplo-garrafa-termica.mp4",
+   "achadinhos/exemplo-garrafa-termica.jpg": "https://raw.githubusercontent.com/igorribeiro02/gta-clipper/estudio-midia/achadinhos/exemplo-garrafa-termica.jpg"
+  }
+ },
+ {
+  "id": "internet-cabos-1",
+  "tipo": "educativo",
+  "conta": "educativo",
+  "titulo": "A internet do seu celular vem do fundo do mar",
+  "texto": "Quase toda a internet do mundo passa por cabos no fundo do mar 🌊 E se um deles romper? Parte 2 já no perfil. Me segue pra ver a série inteira!\n\n#curiosidades #comofunciona #internet #tecnologia #aprendanotiktok #ciencia\n\nImagens ilustrativas geradas por IA.\n\nImagens: Frettie (CC BY 3.0, via wikimedia); Gordon Leggett (CC BY 4.0, via wikimedia)",
+  "duracao": 40.5,
+  "criado": "2026-12-01T23:14:21+00:00",
+  "serie": "Como a internet chega até você",
+  "parte": 1,
+  "produto": null,
+  "loja": null,
+  "link": null,
+  "demo": false,
+  "status": "pronto",
+  "links": {
+   "educativo/internet-cabos-1.mp4": "https://raw.githubusercontent.com/igorribeiro02/gta-clipper/estudio-midia/educativo/internet-cabos-1.mp4",
+   "educativo/internet-cabos-1.jpg": "https://raw.githubusercontent.com/igorribeiro02/gta-clipper/estudio-midia/educativo/internet-cabos-1.jpg"
+  }
+ },
+ {
+  "id": "internet-cabos-2",
+  "tipo": "educativo",
+  "conta": "educativo",
+  "titulo": "O que acontece quando um cabo da internet rompe no fundo do mar",
+  "texto": "Um cabo da internet rompeu no fundo do mar... e agora? 🚢 Comenta WIFI que eu faço a parte 3 explicando como o sinal chega na sua casa!\n\n#curiosidades #comofunciona #internet #tecnologia #aprendanotiktok #ciencia\n\nImagens ilustrativas geradas por IA.\n\nImagens: Raysonho @ Open Grid Scheduler / Grid Engine (CC BY 3.0, via wikimedia); Ville Miettinen from Helsinki, Finland (CC BY 2.0, via wikimedia)",
+  "duracao": 36.9,
+  "criado": "2026-12-01T23:18:03+00:00",
+  "serie": "Como a internet chega até você",
+  "parte": 2,
+  "produto": null,
+  "loja": null,
+  "link": null,
+  "demo": false,
+  "status": "pronto",
+  "links": {
+   "educativo/internet-cabos-2.mp4": "https://raw.githubusercontent.com/igorribeiro02/gta-clipper/estudio-midia/educativo/internet-cabos-2.mp4",
+   "educativo/internet-cabos-2.jpg": "https://raw.githubusercontent.com/igorribeiro02/gta-clipper/estudio-midia/educativo/internet-cabos-2.jpg"
+  }
+ },
+ {
+  "id": "achou-dinheiro",
+  "tipo": "animacao",
+  "conta": "animacao",
+  "titulo": "Achou dinheiro na rua: pode ficar?",
+  "texto": "Achou uma carteira com R$ 1.000 na rua e ninguém viu. Pode ficar? A lei tem resposta, e ela te dá até recompensa se devolver. Comenta 1 pra devolver ou 2 pra ficar 👀 (Código Penal, art. 169, parágrafo único, II · Código Civil, art. 1.234)\n\n#direito #curiosidades #voceSabia #lei #dilema #animacao3d\n\nImagens geradas por IA. Personagens fictícios.",
+  "duracao": 54.0,
+  "criado": "2026-12-02T00:00:38+00:00",
+  "serie": null,
+  "parte": null,
+  "produto": null,
+  "loja": null,
+  "link": null,
+  "demo": false,
+  "status": "pronto",
+  "links": {
+   "animacao/achou-dinheiro.mp4": "https://raw.githubusercontent.com/igorribeiro02/gta-clipper/estudio-midia/animacao/achou-dinheiro.mp4",
+   "animacao/achou-dinheiro.jpg": "https://raw.githubusercontent.com/igorribeiro02/gta-clipper/estudio-midia/animacao/achou-dinheiro.jpg"
+  }
+ },
+ {
+  "id": "golpe-falsa-central",
+  "tipo": "animacao",
+  "conta": "animacao",
+  "titulo": "O golpe da falsa central do banco",
+  "texto": "Seu banco te ligou dizendo que tentaram fazer um Pix da sua conta? Assiste até o final antes de atender a próxima. Comenta 1 se já recebeu essa ligação, 2 se nunca. Manda pra alguém da família que precisa ver isso.\n\n#golpe #golpedopix #falsacentral #seguranca #dicas #curiosidades #animacao3d\n\nImagens geradas por IA. Personagens fictícios.",
+  "duracao": 62.2,
+  "criado": "2026-12-02T00:08:36+00:00",
+  "serie": null,
+  "parte": null,
+  "produto": null,
+  "loja": null,
+  "link": null,
+  "demo": false,
+  "status": "pronto",
+  "links": {
+   "animacao/golpe-falsa-central.mp4": "https://raw.githubusercontent.com/igorribeiro02/gta-clipper/estudio-midia/animacao/golpe-falsa-central.mp4",
+   "animacao/golpe-falsa-central.jpg": "https://raw.githubusercontent.com/igorribeiro02/gta-clipper/estudio-midia/animacao/golpe-falsa-central.jpg"
+  }
+ }
+]
