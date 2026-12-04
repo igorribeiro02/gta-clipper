@@ -1,10 +1,5 @@
 {
  "vistos": {
-  "kick:clip_01M7SG4P12A3G6KD0R2CB8XHBS": 1795173662.670136,
-  "kick:clip_01M7SFMAS45A904V70KC8FMSSV": 1795174656.66351,
-  "kick:clip_01M7T8NW38SM5KNMGZVSG8ZKJE": 1795177228.9808981,
-  "kick:clip_01M7THM2RSAWBDEEEZZQXBFN3M": 1795177266.0995638,
-  "kick:clip_01M7S7X3HZTF1APKQ0SDTYGHY9": 1795177346.631426,
   "kick:clip_01M7VMK9PVXWXQC5FF7RSB1QFS": 1795221180.3551614,
   "kick:clip_01M7WCWWWM28VRGMS45SVJJV95": 1795221184.4597414,
   "kick:clip_01M7W028A7D2G4HTE4AS6BM6VY": 1795221193.5059245,
@@ -36,64 +31,10 @@
   "kick:clip_01M8VDFZBS3H685AM7MCQ3970E": 1796305329.5511844,
   "kick:clip_01M8VE5JFQJ56M4XDYGSCRBKX1": 1796305393.3025782,
   "kick:clip_01M8VDBX0D5B0BCXBX0BKMQ459": 1796305458.6340957,
-  "kick:clip_01M8XCGVB734A9NNQGHYKSQND4": 1796372843.018483
+  "kick:clip_01M8XCGVB734A9NNQGHYKSQND4": 1796372843.018483,
+  "kick:clip_01M8ZVXKVWWVNEX0H6YJQ9XD99": 1796404575.4353337
  },
  "agendados": [
-  {
-   "chave": "kick:clip_01M7SG4P12A3G6KD0R2CB8XHBS",
-   "streamer": "Coringa",
-   "horario": "2026-11-20T13:00:00",
-   "vod_id": "138701863",
-   "vod_offset": null,
-   "ts": 1795173662.6701336,
-   "post_id": null,
-   "gancho": "Olha o que aconteceu na live do Coringa",
-   "avisado_publicacao": true
-  },
-  {
-   "chave": "kick:clip_01M7SFMAS45A904V70KC8FMSSV",
-   "streamer": "Coringa",
-   "horario": "2026-11-20T11:30:00",
-   "vod_id": "138701863",
-   "vod_offset": null,
-   "ts": 1795174656.6635072,
-   "post_id": null,
-   "gancho": "O COMEÇO DO GTA 6 COM O CORINGA",
-   "avisado_publicacao": true
-  },
-  {
-   "chave": "kick:clip_01M7T8NW38SM5KNMGZVSG8ZKJE",
-   "streamer": "Dasgas Dom",
-   "horario": "2026-11-20T10:20:00",
-   "vod_id": "138782650",
-   "vod_offset": null,
-   "ts": 1795177228.9808965,
-   "post_id": null,
-   "gancho": "Bro really finnesed her",
-   "avisado_publicacao": true
-  },
-  {
-   "chave": "kick:clip_01M7THM2RSAWBDEEEZZQXBFN3M",
-   "streamer": "Dasgas Dom",
-   "horario": "2026-11-20T14:20:00",
-   "vod_id": "138782650",
-   "vod_offset": null,
-   "ts": 1795177266.0995622,
-   "post_id": null,
-   "gancho": "Dom crashes a plane in GTA 6",
-   "avisado_publicacao": true
-  },
-  {
-   "chave": "kick:clip_01M7S7X3HZTF1APKQ0SDTYGHY9",
-   "streamer": "Dasgas Dom",
-   "horario": "2026-11-20T18:20:00",
-   "vod_id": "138782650",
-   "vod_offset": null,
-   "ts": 1795177346.631424,
-   "post_id": null,
-   "gancho": "Dasgas Dom saw this in GTA 6 and couldn't believe it!!",
-   "avisado_publicacao": true
-  },
   {
    "chave": "kick:clip_01M7V62GNSGRYSBVPCNJWVFG2Q",
    "streamer": "Dasgas Dom",
@@ -214,10 +155,21 @@
    "post_id": null,
    "gancho": "Look what happened in GTA 6 live on Dasgas Dom's stream!!",
    "avisado_publicacao": true
+  },
+  {
+   "chave": "kick:clip_01M8ZVXKVWWVNEX0H6YJQ9XD99",
+   "streamer": "Dasgas Dom",
+   "horario": "2026-12-07T10:20:00",
+   "vod_id": "141295177",
+   "vod_offset": null,
+   "ts": 1796404575.4353318,
+   "post_id": null,
+   "gancho": "Dasgas Dom did NOT expect this in GTA 6 and chat lost it!!",
+   "avisado_publicacao": true
   }
  ],
  "posts_mes": {
   "2026-11": 19,
-  "2026-12": 12
+  "2026-12": 14
  }
 }
