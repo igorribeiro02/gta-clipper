@@ -1,11 +1,5 @@
 {
  "vistos": {
-  "kick:clip_01M7XAN6B2RJ5H3G8FX5S3ZYMM": 1795297837.1124704,
-  "kick:clip_01M7XW8N1G9TTF698X70GZYKWR": 1795297871.7392654,
-  "kick:clip_01M7XBKAAN73WQDV4T4RQDR29B": 1795297969.1979282,
-  "kick:clip_01M7XEXHRCSP7FD9BKV608DPA4": 1795298272.8606312,
-  "kick:clip_01M7XB37569GHGJ2S5QBKCT3KB": 1795298332.1163728,
-  "kick:clip_01M7XEVF3YE03N39XB0EW2K3KV": 1795298539.6761775,
   "kick:clip_01M7ZFSYXKTVDJNHBNS9ZCRWEZ": 1795367707.1237776,
   "kick:clip_01M7ZMVMAYAZ881PHCS9NYG8KP": 1795367712.526142,
   "kick:clip_01M7ZDCVD4XBAPSP4E4DAJVJMX": 1795367738.52112,
@@ -31,28 +25,6 @@
   "kick:clip_01M8ZV9RHXGZ88EM7H8720PJ92": 1796453645.2146852
  },
  "agendados": [
-  {
-   "chave": "kick:clip_01M7XW8N1G9TTF698X70GZYKWR",
-   "streamer": "Coringa",
-   "horario": "2026-11-21T20:00:00",
-   "vod_id": null,
-   "vod_offset": null,
-   "ts": 1795300000,
-   "post_id": null,
-   "gancho": "",
-   "avisado_publicacao": true
-  },
-  {
-   "chave": "kick:clip_01M7XB37569GHGJ2S5QBKCT3KB",
-   "streamer": "Coringa",
-   "horario": "2026-11-22T08:30:00",
-   "vod_id": "139130217",
-   "vod_offset": null,
-   "ts": 1795298332.116371,
-   "post_id": null,
-   "gancho": "O Coringa viu isso no GTA 6 e não acreditou!!",
-   "avisado_publicacao": true
-  },
   {
    "chave": "kick:clip_01M7ZXT8BGRK0VAC0ED6411EAX",
    "streamer": "Coringa",
